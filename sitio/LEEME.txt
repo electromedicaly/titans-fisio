@@ -1,0 +1,52 @@
+TITANS FISIO · MANUAL INTERACTIVO (versión de prueba para validación)
+=========================================================================
+
+Contenido
+---------
+  index.html              Página principal (todo el manual y el simulador)
+  manifest.webmanifest    Datos para instalarla como aplicación (icono, nombre, colores)
+  sw.js                   Guarda la página en el dispositivo para que abra rápido y sin conexión
+  vendor/three.min.js     Motor 3D del visor (copia local)
+  media/                  Imágenes, modelos 3D del paciente, vídeos de formación, PDF y fuentes
+
+Cómo publicarlo
+---------------
+1. Descomprime el zip y sube la carpeta «titans-fisio» completa a tu alojamiento web
+   (servidor propio, hosting, Netlify, Vercel, GitHub Pages, Cloudflare Pages, etc.).
+2. Debe servirse por https para que funcione la instalación como aplicación.
+3. Abre la dirección https://tu-dominio/titans-fisio/ en el navegador.
+
+Para una prueba rápida en el ordenador: abre una terminal en la carpeta y ejecuta
+   python -m http.server 8080
+y entra en http://localhost:8080 (abrir el index.html con doble clic no carga el visor 3D
+ni los vídeos por las restricciones de seguridad del navegador).
+
+Dos formas de uso
+-----------------
+- ORDENADOR (formaciones, Teams, Zoom): todo el manual con todas las opciones.
+  Botón de pantalla completa en la esquina inferior derecha del visor (tecla F).
+  Atajos: E equipo · M manípulo · A aplicación · F pantalla completa.
+  Visor 3D: arrastra para girar, rueda o pellizco para acercar, y con dos dedos, el botón
+  derecho del ratón o el botón de flechas desplazas la vista. El botón de cuatro colores de la
+  leyenda conecta o desconecta a la vez todas las tecnologías.
+  Al final de la página: «Cerrar todas las pestañas» y «Menú principal ↑».
+  Para compartir en Teams, comparte la ventana del navegador y pulsa F.
+
+- MÓVIL (Android e iOS, guía de trabajo y manual rápido): se adapta sola al abrirla en el teléfono.
+  Guía rápida con accesos grandes, barra inferior (Simulador, Programas, Evaluar, Vídeos, Más),
+  leyendas minimizadas para ver la imagen limpia. Con dos dedos se mueve la imagen 3D.
+  Para instalarla como app:
+    · Android (Chrome): menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».
+    · iPhone (Safari): botón Compartir → «Añadir a pantalla de inicio».
+
+Idiomas: español, portugués, francés, inglés y alemán (selector en la cabecera).
+Tema claro u oscuro: botón sol/luna junto al idioma.
+
+Internet y buscadores
+---------------------
+  robots.txt, sitemap.xml   Indican a Google y otros buscadores qué indexar.
+  _headers                  Reglas de caché y seguridad para Cloudflare Pages.
+  404.html                  Página de «no encontrada» con el logo.
+  favicon.ico y media/app/  Logo de la pestaña, icono de app e imagen para compartir
+                            (media/app/compartir.jpg, 1200×630) en WhatsApp, LinkedIn, Facebook…
+  Las fuentes van dentro de la web (media/fonts): no depende de Google Fonts.

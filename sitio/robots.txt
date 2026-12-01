@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://titans-fisio.electromedicaly.com/sitemap.xml
