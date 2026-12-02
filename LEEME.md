@@ -1,4 +1,4 @@
-# Manual TITANS Fisio con control de acceso · versión 1.0 (02-12-2026)
+# Manual TITANS Fisio con control de acceso · versión 1.1 (02-12-2026)
 
 Es el mismo manual web de TITANS Fisio (v8, con la intro de vídeo), ahora detrás de una portada con clave y con registro de uso.
 Dirección: https://titans-fisio.electromedicaly.com
@@ -53,6 +53,16 @@ Un enlace a una sección concreta también funciona: `https://titans-fisio.elect
 - **Cambiar la clave ramason**: cambia `CLAVE` en `wrangler.toml` y vuelve a publicar. Quien ya haya entrado sigue dentro hasta que pasen sus 30 días.
 - **Actualizar el manual**: sustituye los ficheros de `public/app/`. Si sustituyes `index.html`, vuelve a añadir antes de `</body>` la línea `<script src="seguimiento.js" defer></script>` y quita el registro del service worker.
 - **Copia de seguridad de los datos**: `npx wrangler d1 export titans-fisio-acceso --remote --output=copia-titans.sql`
+
+## Optimización (versión 1.1)
+- Imágenes del manual en WebP (misma resolución, un 35 % menos de peso).
+- Vídeos con el sonido en AAC mono 48k (la imagen no se toca): unos 8 MB menos en total.
+- El vídeo de bienvenida del manual usa las mismas copias que la portada: se descarga una sola vez.
+- Las fuentes que iban dentro de la página son archivos aparte que se guardan en el dispositivo.
+- El manual (index.html) se guarda en el dispositivo y solo se vuelve a descargar si ha cambiado (huella `VERSION_APP`, que calcula `PUBLICAR.bat`).
+- Vídeos, fuentes, modelos 3D y motor 3D se guardan 30 días; imágenes, 7 días.
+- Mientras se ve la bienvenida de la portada se adelanta la descarga del motor del visor 3D.
+- Se han quitado archivos que no se usaban (copias duplicadas de la intro, imágenes y logos sobrantes). `PUBLICAR.bat` los aparta a `_sobrantes` (lista en `sobrantes.txt`); esa carpeta se puede borrar.
 
 ## Límites a tener en cuenta
 - La clave es la misma para todos. Mide el uso real, pero cualquiera que la conozca puede entrar con un nombre falso.

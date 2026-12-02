@@ -220,6 +220,8 @@ html.con-intro,html.con-intro body{overflow:hidden}
     yaDentro=true;
     $("tHola").innerHTML=(nuevo?"Bienvenida/o, ":"Hola de nuevo, ")+"<b>"+esc(String(nombre).split(" ")[0])+"</b>";
     paso("pHola");
+    // Mientras se ve la bienvenida, se adelanta la descarga de lo más pesado del manual (motor del visor 3D)
+    ["/app/vendor/three.min.js"].forEach(function(u){var l=document.createElement("link");l.rel="prefetch";l.href=u;document.head.appendChild(l)});
     temporizador=setTimeout(function(){location.href=destino},nuevo?1400:2400);
   }
   var temporizador=0;

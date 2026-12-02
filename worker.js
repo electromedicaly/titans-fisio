@@ -73,7 +73,17 @@ async function servir(req, env, privado) {
   const r = await env.ASSETS.fetch(req), h = new Headers(r.headers), p = new URL(req.url).pathname;
   cabecerasSeguras(h);
   const esHtml = (h.get("content-type") || "").includes("text/html");
-  if (privado) { h.set("x-robots-tag", "noindex, nofollow"); h.set("cache-control", esHtml ? "no-store" : "private, max-age=86400"); }
+  if (privado) {
+    h.set("x-robots-tag", "noindex, nofollow");
+    if (esHtml) {
+      // El manual se guarda en el dispositivo y solo se vuelve a descargar si ha cambiado (se pregunta al servidor en cada visita).
+      // Etiqueta débil (Cloudflare quita las fuertes en HTML) y fecha fija derivada de la huella, por si también quita la etiqueta
+      const v = env.VERSION_APP || "0", etiqueta = 'W/"app-' + v + '"', fecha = new Date(946684800000 + (parseInt(v.slice(0, 8), 16) || 0) * 1000).toUTCString();
+      h.set("cache-control", "private, no-cache"); h.set("etag", etiqueta); h.set("last-modified", fecha);
+      const inm = req.headers.get("if-none-match") || "", ims = req.headers.get("if-modified-since") || "";
+      if (r.status === 200 && (inm.includes('"app-' + v + '"') || (!inm && ims === fecha))) return new Response(null, { status: 304, headers: h });
+    } else h.set("cache-control", /^\/app\/(media\/(video|fonts)\/|vendor\/|media\/humano_)/.test(p) ? "private, max-age=2592000" : "private, max-age=604800");
+  }
   else if (esHtml) h.set("cache-control", "no-cache");
   else if (r.status === 200) h.set("cache-control", /^\/(portada\/|favicon)/.test(p) ? "public, max-age=604800" : "public, max-age=86400");
   if (/\.mp4$/i.test(p) && r.status === 200) { // vídeos: soporte de saltos (Range) para Safari/iPhone

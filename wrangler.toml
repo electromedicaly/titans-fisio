@@ -18,7 +18,7 @@ run_worker_first = true
 binding = "DB"
 database_name = "titans-fisio-acceso"
 # Lo rellena solo la publicación (GitHub o PUBLICAR.bat) con el identificador real de la base
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "fcb02aea-6d59-4239-9168-9a5d9f5e7079"
 
 # Informe semanal: los lunes a las 07:00 UTC (08:00 en invierno y 09:00 en verano, hora de Madrid)
 [triggers]
@@ -26,6 +26,8 @@ crons = ["0 7 * * 1"]
 
 [vars]
 CLAVE = "ramason"
+# Huella del manual (public/app/index.html): cambia en cada versión para que los dispositivos descarguen la nueva
+VERSION_APP = "3982f51a2693"
 # Datos del aviso de privacidad (pendientes de confirmar)
 RESPONSABLE = "PENDIENTE"
 CONTACTO_PRIVACIDAD = "PENDIENTE"

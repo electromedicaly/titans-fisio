@@ -38,6 +38,28 @@ $toml = [IO.File]::ReadAllText((Join-Path $PSScriptRoot "wrangler.toml"))
 $toml = [regex]::Replace($toml, 'database_id = "[^"]*"', "database_id = `"$id`"")
 [IO.File]::WriteAllText((Join-Path $PSScriptRoot "wrangler.toml"), $toml, (New-Object System.Text.UTF8Encoding($false)))
 
+# Archivos que ya no usa la web (los quita la optimización): se apartan a la carpeta _sobrantes, no se borran
+$lista = Join-Path $PSScriptRoot "sobrantes.txt"
+if (Test-Path -LiteralPath $lista) {
+  foreach ($r in (Get-Content -LiteralPath $lista -Encoding UTF8)) {
+    $r = $r.Trim(); if (-not $r) { continue }
+    $o = Join-Path $PSScriptRoot $r
+    if (Test-Path -LiteralPath $o) {
+      $d = Join-Path (Join-Path $PSScriptRoot "_sobrantes") $r
+      New-Item -ItemType Directory -Force -Path (Split-Path $d) | Out-Null
+      Move-Item -LiteralPath $o -Destination $d -Force
+      Anota "Apartado (ya no se usa): $r"
+    }
+  }
+}
+
+# Huella del manual: si index.html cambia, los dispositivos descargan la versión nueva (si no, usan la guardada)
+$md5 = (Get-FileHash -Algorithm MD5 -LiteralPath (Join-Path $PSScriptRoot "public\app\index.html")).Hash.ToLower().Substring(0,12)
+$toml = [IO.File]::ReadAllText((Join-Path $PSScriptRoot "wrangler.toml"))
+$toml = [regex]::Replace($toml, 'VERSION_APP = "[^"]*"', "VERSION_APP = `"$md5`"")
+[IO.File]::WriteAllText((Join-Path $PSScriptRoot "wrangler.toml"), $toml, (New-Object System.Text.UTF8Encoding($false)))
+Anota "Huella del manual: $md5"
+
 Paso "Creando las tablas" "$W d1 execute titans-fisio-acceso --remote --file=schema.sql" | Out-Null
 Paso "Publicando el Worker" "$W deploy" | Out-Null
 Paso "Secretos configurados" "$W secret list" | Out-Null
