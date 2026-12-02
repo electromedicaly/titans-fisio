@@ -33,7 +33,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TITANS">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="media/app/icono-180.png">
 <title>TITANS Fisio · Manual interactivo de fisioterapia y rehabilitación | RAMASON</title>
 <style>
@@ -4299,7 +4299,7 @@ const COLCAT = { 'Calentamiento / Entrenamiento': '#ff8a3d', 'Fortalecimiento / 
   });
 
   // Aplicación instalable (móvil y PC): service worker solo cuando la página se sirve desde su propio dominio
-  try { if ('serviceWorker' in navigator && window.top === window && /^https:|^http:\/\/localhost/.test(location.href) && !/claude|claudeusercontent/.test(location.host)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+  // (Sin service worker: el manual va detrás de la clave y no se guarda copia en el dispositivo)
 
   // ---------- Tema claro / oscuro ----------
   const bTema = $('#bTema');
@@ -4511,4 +4511,5 @@ const COLCAT = { 'Calentamiento / Entrenamiento': '#ff8a3d', 'Fortalecimiento / 
 })();
 I18N.iniciar();
 </script>
+<script src="seguimiento.js" defer></script>
 </body></html>

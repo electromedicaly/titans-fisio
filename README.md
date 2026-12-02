@@ -1,8 +1,13 @@
-# TITANS Fisio — manual web interactivo
+# TITANS Fisio — manual web interactivo con acceso por clave
 
-- `sitio/`: la web completa tal como se publica.
-- `.github/workflows/publicar.yml`: publica `sitio/` en Cloudflare Pages (proyecto `titans-fisio`, dominio titans-fisio.electromedicaly.com) en cada cambio de la rama `main`.
+Se publica solo en https://titans-fisio.electromedicaly.com cada vez que se sube un cambio a la rama `main`
+(GitHub Actions → `.github/workflows/publicar.yml` → Worker de Cloudflare `titans-fisio-acceso` con base D1 del mismo nombre).
 
-Secretos necesarios en GitHub (Settings → Secrets and variables → Actions):
-- `CLOUDFLARE_API_TOKEN`: token de Cloudflare con permiso «Cloudflare Pages: Editar».
-- `CLOUDFLARE_ACCOUNT_ID`: identificador de la cuenta de Cloudflare.
+- `public/index.html` · portada pública: vídeo de inicio, clave (`ramason`) y registro.
+- `public/app/` · el manual (solo accesible después de entrar) + `seguimiento.js` (medición de uso).
+- `worker.js` · servidor: clave, registro, medición, panel `/panel`, aviso `/privacidad`, informe semanal.
+- `wrangler.toml` · configuración (clave, base de datos, dominio, aviso de privacidad, informe).
+- `schema.sql` · tablas de la base de datos.
+- `CLAVE-PANEL.bat`, `PUBLICAR.bat`, `publicar.ps1` · para hacerlo desde el ordenador si hiciera falta.
+
+Secretos en GitHub: `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`. La clave del panel (`ADMIN`) se guarda en Cloudflare con `CLAVE-PANEL.bat`.

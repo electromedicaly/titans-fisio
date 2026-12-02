@@ -1,3 +1,7 @@
 User-agent: *
-Allow: /
+Allow: /$
+Allow: /portada/
+Disallow: /app/
+Disallow: /panel
+Disallow: /api/
 Sitemap: https://titans-fisio.electromedicaly.com/sitemap.xml
